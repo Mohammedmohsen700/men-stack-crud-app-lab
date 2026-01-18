@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= quote.text %> </title>
+</head>
+<body>
+    <h1><%= quote.text %></h1>
+    <h4>Category:<%= quote.mood %> </h4>
+    <% if (quote.isFavorite) { %>
+        <p> This is a favorite! ⭐</p>
+    <%}else {  %>
+        <p>Not a favorite… yet!</p>
+        <% } %>
+
+        <form action="/quotes/<%= quote._id %>?_method=DELETE" method="post">
+            <button type="submit">Delete Quote</button>
+        </form>
+
+
+        <a href="/quotes/<%= quote._id %>/edit">Edit quote </a>
+
+        <a href="/quotes">Back to quotes !</a>
+</body>
+</html>

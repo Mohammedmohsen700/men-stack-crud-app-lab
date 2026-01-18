@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editing Quote</title>
+</head>
+<body>
+    <h1>Edit Quote</h1>
+    <form action="/quotes/<%= quote._id %>?_method=put" method="post">
+        <label for="text">Edit Quote: </label>
+        <input type="text" name="text" value="<%= quote.text %>"/>
+
+        <label for="mood" >Mood: </label>
+        <input type="text" name="mood" value="<%= quote.mood %>"/>
+
+        <label for="isFavorite">Favorite ?</label>
+        <input type="checkbox" name="isFavorite" <% if (quote.isFavorite) { %>checked<% } %> />
+        <button type="submit">Update Quote</button>
+
+    </form>
+    <a href="/quotes">Back to quotes </a>
+</body>
+</html>
